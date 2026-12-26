@@ -135,11 +135,4 @@ h1{font-size:clamp(74px,17vw,104px);margin:19px 0 20px}h1 br{display:none}h1 spa
 }
 .foot a[href*="pc-service"]{font-size:12px;color:var(--dim)}
 
-.diagram.aruco{width:min(90%,100px);margin-left:14%}.project:hover .aruco{transform:none}
-.aruco{--marker-field:#21477a;--marker-base:#04132b}
-.aruco path:first-of-type{fill:#7ac3ff}
-.aruco path:last-child{stroke:#70baff}
-.day .aruco{--marker-field:#d9eaff;--marker-base:#153368}
-.day .aruco path:first-of-type{fill:#8dcaff}
-.day .aruco path:last-child{stroke:currentColor}
-@media(max-width:800px){.diagram.aruco{margin-left:0}}
+

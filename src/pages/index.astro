@@ -47,13 +47,8 @@ const work=[
 <div><small>TUM · In progress</small><h3>Autonomous driving</h3></div><p>I’m developing a ROS 2 module that decides when a simulated vehicle should stay in lane, avoid an obstacle or merge back.</p><span class="plus">+</span></summary>
 <div class="notes"><small>Behavior planning · Python & C++</small><p>In Gazebo I can change the traffic around the car and run the scenario again. With RViz I can inspect the vehicle’s response. The key question is when the original lane is clear enough to return to.</p></div></details>
 {work.map(([name,desc,path,tag],i)=><a href={github+'/'+path} class="project">
-<svg viewBox={i===0?"40 4 100 100":"0 0 180 108"} class={i===0?"diagram aruco":"diagram"} aria-hidden="true">
-{i===0?<g stroke="none">
-<rect x="40" y="4" width="100" height="100" rx="6" fill="var(--marker-field)"/>
-<rect x="60" y="24" width="60" height="60" fill="var(--marker-base)"/>
-<path fill="currentColor" d="M70 34h10v10H70zM90 34h20v10H90zM80 44h10v10H80zM100 44h10v20H100zM90 54h10v20H90z"/>
-<path stroke="currentColor" stroke-width="2.2" fill="none" d="M44 24V8H60M120 8H136V24M136 84V100H120M60 100H44V84"/>
-</g>:<g>{Array.from({length:11},(_,n)=><ellipse cx="90" cy="54" rx="60" ry="23" transform={'rotate('+(n*7-35)+' 90 54)'}/>)}</g>}
+<svg viewBox="0 0 180 108" class="diagram" aria-hidden="true">
+{i===0?<g><path d="M25 25 133 18 143 84 25 25 98 102 133 18M25 25 98 8 143 84M25 25 78 54 143 84"/>{[[25,25],[133,18],[143,84],[98,102],[98,8],[78,54]].map(([x,y])=><circle cx={x} cy={y} r="4"/>)}</g>:<g>{Array.from({length:11},(_,n)=><ellipse cx="90" cy="54" rx="60" ry="23" transform={'rotate('+(n*7-35)+' 90 54)'}/>)}</g>}
 </svg>
 <div><small>{tag}</small><h3>{name}</h3></div><p>{desc}</p><svg class="up"><use href="#arrow"/></svg></a>)}</section>
 <section class="wrap section bio" id="about"><div><small>From Naumburg to Munich</small><h2>About me<span>.</span></h2><p>My path into robotics started with computer engineering in Berlin. Today I'm interested in spatial kinematics, nonlinear control and autonomous perception. Outside of robotics, I also <a href="/webdesign/">build websites for local businesses</a>.</p><a class="more" href="/About/">Full profile ↗</a></div>
