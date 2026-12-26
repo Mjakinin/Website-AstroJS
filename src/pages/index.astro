@@ -3,14 +3,22 @@ import "../studio.css";
 const github="https://github.com/Mjakinin"
 const work=[
 ["rigcal","I calibrated fixed cameras using a single moving reference camera, then checked the estimated poses in RViz.","camera-rig-calibration","TU Berlin · Computer vision"],
-["Akari solver","For my bachelor’s thesis, I compared three approaches to solving the same puzzles in C++ and benchmarked them with Python.","bachelor-thesis-akari","Bachelor’s thesis · Optimization"]
+["Akari solver","For my bachelor’s thesis, I compared three approaches to solving the same puzzles in C++ and benchmarked them with Python.","bachelor-thesis-akari","Bachelor’s thesis · Optimization"],
+["Billiard Vision","I built a real-time YOLO and OpenCV pipeline that detects balls, tracks shots through occlusion and scores snooker, 8-ball and pyramid.","snooker-vision-tracker","Computer vision · Real-time"]
 ]
 ---
 <html lang="en"><head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Maxim Mjakinin — Robotics & Autonomous Systems</title>
 <meta name="description" content="Maxim Mjakinin, master's student at the Technical University of Munich. Robotics, control, and computer vision projects."/>
-<link rel="icon" href="/favicon1.svg"/><link rel="manifest" href="/manifest.json"/>
+<meta name="theme-color" content="#080b13"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://maxim.tk/"/>
+<meta property="og:title" content="Maxim Mjakinin — Robotics & Autonomous Systems"/>
+<meta property="og:description" content="Master's student in Automation & Robotics at TU Munich (TUM). Computer vision, autonomous systems, and control."/>
+<meta property="og:image" content="https://maxim.tk/milo.png"/>
+<meta name="twitter:card" content="summary"/>
+<link rel="icon" href="/favicon1.svg"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="manifest" href="/manifest.json"/>
 <script is:inline>document.documentElement.classList.toggle('day',localStorage.getItem('theme')==='dark')</script>
 </head>
 <body id="top">
@@ -28,7 +36,7 @@ const work=[
 <div class="role"><i></i> Automation & Robotics</div>
 <h1>Hey, I’m<br/><span>Maxim.</span></h1>
 <p>I'm Maxim Mjakinin, a master's student at the <strong>Technical University of Munich</strong>. I work on how robots see, move and interact with the world.</p>
-<div class="links"><a class="cta" href="#work">Explore projects <svg><use href="#arrow"/></svg></a><a href={github}><svg><use href="#git"/></svg>GitHub</a></div>
+<div class="links"><a class="cta" href="#work">Explore projects <svg><use href="#arrow"/></svg></a><a href={github} target="_blank" rel="noopener noreferrer"><svg><use href="#git"/></svg>GitHub</a></div>
 </div>
 <div class="stage">
 <div class="sky"></div><div class="orbit"><i></i></div><div class="orbit second"></div>
@@ -36,8 +44,8 @@ const work=[
 <button id="hint">Say hi!<svg viewBox="0 0 70 48"><path d="M66 4Q51 46 5 31M16 21 5 31l9 13"/></svg></button>
 </div>
 </main>
-<div class="wrap base"><a href="#work"><svg class="down"><use href="#arrow"/></svg>Scroll to explore</a><div><a href="https://www.linkedin.com/in/maximmjakin/">LinkedIn ↗</a><a href="mailto:maxim.mjakinin@gmail.com">Email ↗</a></div></div></div>
-<section class="wrap section" id="work"><div class="heading"><h2>Selected projects<span>.</span></h2><a href="/Projects/">All projects ↗</a></div>
+<div class="wrap base"><a href="#work"><svg class="down"><use href="#arrow"/></svg>Scroll to explore</a><div><a href="https://www.linkedin.com/in/maximmjakin/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:maxim.mjakinin@gmail.com">Email ↗</a></div></div></div>
+<section class="wrap section" id="work"><div class="heading"><h2>Selected projects<span>.</span></h2><a href={github+"?tab=repositories"} target="_blank" rel="noopener noreferrer">All repositories ↗</a></div>
 <details class="drive">
 <summary class="project"><svg class="diagram" viewBox="0 0 180 108" aria-hidden="true">
 <path d="M5 15H175M5 93H175M5 54H175" opacity=".45" stroke-dasharray="6 6"/>
@@ -46,25 +54,26 @@ const work=[
 <circle r="5"><animateMotion dur="5s" repeatCount="indefinite" path="M5 73H30C57 73 49 34 78 34H106C137 34 122 73 158 73H175"/></circle></svg>
 <div><small>TUM · In progress</small><h3>Autonomous driving</h3></div><p>I’m developing a ROS 2 module that decides when a simulated vehicle should stay in lane, avoid an obstacle or merge back.</p><span class="plus">+</span></summary>
 <div class="notes"><small>Behavior planning · Python & C++</small><p>In Gazebo I can change the traffic around the car and run the scenario again. With RViz I can inspect the vehicle’s response. The key question is when the original lane is clear enough to return to.</p></div></details>
-{work.map(([name,desc,path,tag],i)=><a href={github+'/'+path} class="project">
+{work.map(([name,desc,path,tag],i)=><a href={github+'/'+path} target="_blank" rel="noopener noreferrer" class="project">
 <svg viewBox="0 0 180 108" class="diagram" aria-hidden="true">
-{i===0?<g><path d="M25 25 133 18 143 84 25 25 98 102 133 18M25 25 98 8 143 84M25 25 78 54 143 84"/>{[[25,25],[133,18],[143,84],[98,102],[98,8],[78,54]].map(([x,y])=><circle cx={x} cy={y} r="4"/>)}</g>:<g>{Array.from({length:11},(_,n)=><ellipse cx="90" cy="54" rx="60" ry="23" transform={'rotate('+(n*7-35)+' 90 54)'}/>)}</g>}
+{i===0?<g><path d="M25 25 133 18 143 84 25 25 98 102 133 18M25 25 98 8 143 84M25 25 78 54 143 84"/>{[[25,25],[133,18],[143,84],[98,102],[98,8],[78,54]].map(([x,y])=><circle cx={x} cy={y} r="4"/>)}</g>:i===1?<g>{Array.from({length:11},(_,n)=><ellipse cx="90" cy="54" rx="60" ry="23" transform={'rotate('+(n*7-35)+' 90 54)'}/>)}</g>:<g><rect x="14" y="16" width="152" height="76" rx="9"/><path d="M54 16V92" opacity=".35" stroke-dasharray="4 4"/><path d="M14 26A10 10 0 0 0 24 16M156 16A10 10 0 0 0 166 26M166 82A10 10 0 0 0 156 92M24 92A10 10 0 0 0 14 82M84 16A6 6 0 0 0 96 16M84 92A6 6 0 0 1 96 92" opacity=".55"/><path d="M44 66 112 44" opacity=".6" stroke-dasharray="4 4"/><path d="M112 44 159 22"/>{[[44,66,4.2],[112,44,4.2],[129,56,3.6],[139,50,3.6],[139,62,3.6]].map(([x,y,r])=><circle cx={x} cy={y} r={r}/>)}</g>}
 </svg>
 <div><small>{tag}</small><h3>{name}</h3></div><p>{desc}</p><svg class="up"><use href="#arrow"/></svg></a>)}</section>
-<section class="wrap section bio" id="about"><div><small>From Naumburg to Munich</small><h2>About me<span>.</span></h2><p>My path into robotics started with computer engineering in Berlin. Today I'm interested in spatial kinematics, nonlinear control and autonomous perception. Outside of robotics, I also <a href="/webdesign/">build websites for local businesses</a>.</p><a class="more" href="/About/">Full profile ↗</a></div>
+<section class="wrap section bio" id="about"><div><small>From Naumburg to Munich</small><h2>About me<span>.</span></h2><p>My path into robotics started with computer engineering in Berlin. Today I'm interested in spatial kinematics, nonlinear control and autonomous perception. Outside of robotics, I also <a href="/webdesign/">build websites for local businesses</a>.</p><a class="more" href="https://www.linkedin.com/in/maximmjakin/" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a></div>
 <div class="history">
-<article><img src="/icons/tum.svg" alt="TUM"/><small>Munich · Since Oct 2026</small><h3>Technical University of Munich</h3>M.Sc. Electrical and Computer Engineering<br/>Automation & Robotics</article>
+<article><img src="/icons/tum.svg" alt="TUM"/><small>Munich · Since Oct 2026</small><h3>Technical University of Munich</h3>M.Sc. Electrical and Computer Engineering<br/>Automation & Robotics
+<p>Focus on autonomous systems, nonlinear &amp; optimal control, and modern robotics.</p></article>
 <article><img src="/icons/tu-berlin-short.svg" alt="TU Berlin"/><small>Berlin · 2022 – 2026</small><h3>Technische Universität Berlin</h3>
 <p>2025 – 2026 · Graduate studies in Automation & Cognitive Systems. I completed 51 ECTS before transferring to TUM.</p>
 <p>2022 – 2025 · B.Sc. Computer Engineering<br/>Thesis on combinatorial optimization · 1.7</p></article>
-<a class="more" href="/Projects/#coursework">View coursework ↗</a></div></section>
-<section class="section wrap" id="credentials"><div class="heading"><h2>Credentials<span>.</span></h2><a href="/Projects/#certificates">View certificates ↗</a></div>
+</div></section>
+<section class="section wrap" id="credentials"><div class="heading"><h2>Credentials<span>.</span></h2></div>
 <div class="certs">
-<a href="https://coursera.org/share/965d45eb7ea0ef149ed67ba07228e0fb"><img src="/icons/northwestern.svg" alt=""/><div><small>Northwestern University</small><h3>Modern Robotics</h3>Mechanics, Planning, and Control</div><svg class="up"><use href="#arrow"/></svg></a>
-<a href="https://www.coursera.org/account/accomplishments/records/V1ZU9ZULG1ER"><img src="/icons/siemens.svg" alt=""/><div><small>Siemens</small><h3>Basics of Robotics</h3>Course certificate</div><svg class="up"><use href="#arrow"/></svg></a></div></section>
+<a href="https://coursera.org/share/965d45eb7ea0ef149ed67ba07228e0fb" target="_blank" rel="noopener noreferrer"><img src="/icons/northwestern.svg" alt=""/><div><small>Northwestern University</small><h3>Modern Robotics</h3>Mechanics, Planning, and Control</div><svg class="up"><use href="#arrow"/></svg></a>
+<a href="https://www.coursera.org/account/accomplishments/records/V1ZU9ZULG1ER" target="_blank" rel="noopener noreferrer"><img src="/icons/siemens.svg" alt=""/><div><small>Siemens</small><h3>Basics of Robotics</h3>Course certificate</div><svg class="up"><use href="#arrow"/></svg></a></div></section>
 
 <footer id="contact" class="section wrap"><h2>Get in touch<span>.</span></h2><a href="mailto:maxim.mjakinin@gmail.com" class="mail">maxim.mjakinin@gmail.com ↗</a>
-<div class="foot"><a class="word" href="#top">maxim<span>.tk</span></a><a href="/pc-service/">Former PC service</a><a href="/Impressum/">Impressum</a><a href="/Datenschutz/">Datenschutz</a><button id="restore" aria-pressed="false">Hide mini Milo</button><a href="#top">Back to top ↑</a></div></footer>
+<div class="foot"><a class="word" href="#top">maxim<span>.tk</span></a><a href="/Impressum/">Impressum</a><a href="/Datenschutz/">Datenschutz</a><a href="#top">Back to top ↑</a></div></footer>
 <script>
 import '../milo.js'
 </script>

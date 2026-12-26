@@ -1,11 +1,8 @@
-const CACHE_NAME = 'mm-astro-v2';
+const CACHE_NAME = 'mm-astro-v3';
 const PRECACHE_URLS = [
   '/',
-  '/About',
-  '/Projects',
-  '/AGB',
-  '/Datenschutz',
-  '/Impressum',
+  '/Datenschutz/',
+  '/Impressum/',
   '/manifest.json',
   '/favicon1.svg',
   '/icons/icon-192.png',

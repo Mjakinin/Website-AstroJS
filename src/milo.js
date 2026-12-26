@@ -9,46 +9,6 @@ $('#theme').onclick=()=>{
 }
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
-const stage=$('.stage')
-const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-let dock=false,hidden=false,refresh=()=>{},ready=false
-function place(){
- const rect=stage.getBoundingClientRect(),width=innerWidth,height=innerHeight
- const size=width<700?82:108
- const pad=width<700?6:14
- const y=width<700?Math.min(rect.height*.55,180):45
- const start=rect.top+scrollY-y
- let t=Math.max(0,Math.min(1,(scrollY-start)/Math.max(1,y+rect.height*.62)))
- if(reduce.matches)t=t>.5?1:0
- const done=t===1
- const a=1-(1-t)**3
- const w=rect.width*(1-a)+size*a
- const x=rect.left*(1-a)+(document.documentElement.clientWidth-size-pad)*a
- const top=rect.top*(1-a)+(height-size-pad)*a-0.18*rect.height*Math.sin(Math.PI*a)
- Object.assign(host.style,{width:w+'px',height:w+'px',transform:'translate3d('+x+'px,'+top+'px,0)',pointerEvents:t>0&&!done?'none':'auto'})
- if(done!==dock||!ready||host.hidden!==(hidden&&t>0)){
- ready=true;dock=done
- host.hidden=hidden&&t>0
- host.classList.toggle('docked',dock)
- host.setAttribute('aria-label',dock?'Hide mini Milo':'Make the 3D robot wave')
- refresh()
- }
-}
-function toggleMini(){
- hidden=!hidden
- $('#restore').textContent=hidden?'Show mini Milo':'Hide mini Milo'
- $('#restore').setAttribute('aria-pressed',String(hidden))
- ready=false
- place()
-}
-$('#restore').onclick=toggleMini
-document.body.append(host)
-host.classList.add('floating')
-place()
-new ResizeObserver(place).observe(stage)
-window.addEventListener('scroll',place,{passive:true})
-window.addEventListener('resize',place)
-reduce.addEventListener('change',place)
 function run(){
 const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:false})
 renderer.setPixelRatio(Math.min(1.6,window.devicePixelRatio))
@@ -59,9 +19,9 @@ const env=new T.PMREMGenerator(renderer),room=new RoomEnvironment()
 scene.environment=env.fromScene(room,.05).texture
 scene.environmentIntensity=.68
 room.dispose();env.dispose()
-function resize(){const w=dock?132:Math.min(stage.clientWidth,850);if(w>0)renderer.setSize(w,w,false)}
+function resize(){const w=Math.min(host.clientWidth,850);if(w>0)renderer.setSize(w,w,false)}
 resize()
-refresh=()=>{resize();schedule()};new ResizeObserver(refresh).observe(stage)
+new ResizeObserver(()=>{resize();schedule()}).observe(host)
 function light(color,intensity,x,y,z){
  const lamp=new T.DirectionalLight(color,intensity);lamp.position.set(x,y,z);scene.add(lamp)
 }
@@ -190,10 +150,15 @@ const particles=new T.Points(geo,new T.PointsMaterial({color:0x65baff,size:.017,
 particles.frustumCulled=false;scene.add(particles)
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let wave=-30,started=performance.now(),mx=-.3,my=.04,last=-5000,inside=true,id,prev=0,point=false
-const waveNow=()=>{wave=(performance.now()-started)/1000;hint.textContent='Hi there!';clearTimeout(hint._timeout);hint._timeout=setTimeout(()=>hint.innerHTML=original,2000);schedule()}
 const original=hint.innerHTML
-hint.onclick=waveNow
-host.onclick=()=>{if(dock)toggleMini();else waveNow()}
+const waveNow=()=>{
+ wave=(performance.now()-started)/1000
+ hint.textContent='Hi there!'
+ clearTimeout(hint._timeout)
+ hint._timeout=setTimeout(()=>hint.innerHTML=original,2000)
+ schedule()
+}
+host.onclick=hint.onclick=waveNow
 const work=$('.cta')
 work.onpointerenter=()=>point=true
 work.onpointerleave=()=>point=false
@@ -204,12 +169,21 @@ document.addEventListener('pointermove',e=>{
  my=T.MathUtils.clamp((e.clientY-r.top-r.height*.355)/r.height*1.5,-1,1)
  last=performance.now()
 })
+let waved=false
+window.addEventListener('scroll',()=>{
+ if(scrollY>80&&!waved&&inside&&!reduced.matches){
+  waved=true
+  wave=(performance.now()-started)/1000
+  schedule()
+ }
+ if(scrollY<20)waved=false
+},{passive:true})
 function schedule(){cancelAnimationFrame(id);if(inside&&!document.hidden)id=requestAnimationFrame(frame)}
 function frame(now){
  const t=(now-started)/1000,still=reduced.matches,delta=t-wave
  const progress=still?1:Math.min(t/.95,1)
  if(!still||delta<2.4)schedule()
- if(now-prev<(dock?46:24)&&!still)return
+ if(now-prev<24&&!still)return
  prev=now
  if(progress<1){
  for(let j=0;j<coords.length;j++)coords[j]=dest[j]+displace[j]*(1-progress)**3
@@ -219,8 +193,8 @@ function frame(now){
  bot.visible=progress>.69
  const clock=still?0:t
  const waving=delta<2.4?Math.max(0,Math.min(1,delta*4,(2.4-delta)*3)):0
- const idle=now-last>2700||dock
- const x=dock?(-.38+.11*Math.sin(clock)):idle?-.29+.19*Math.sin(clock*.91):mx,y=idle?.08*Math.sin(clock*1.3):my
+ const idle=now-last>2700
+ const x=idle?-.29+.19*Math.sin(clock*.91):mx,y=idle?.08*Math.sin(clock*1.3):my
  const smooth=still?1:.18
  bot.position.y=.045*Math.sin(clock*1.85)-.05
  head.rotation.y+=((x*.55+.08)*(1-waving)-head.rotation.y)*smooth
@@ -242,10 +216,9 @@ function frame(now){
 }
 host.append(renderer.domElement)
 if(!reduced.matches)host.querySelector('img').hidden=true
-
 new IntersectionObserver(([entry])=>{inside=entry.isIntersecting;schedule()}).observe(host)
 document.addEventListener('visibilitychange',schedule)
 reduced.addEventListener('change',schedule)
 schedule()
 }
-try{run()}catch(error){hint.hidden=true;host.onclick=()=>{if(dock)toggleMini()};console.warn('3D preview unavailable',error)}
+try{run()}catch(error){hint.hidden=true;host.disabled=true;console.warn('3D preview unavailable',error)}
