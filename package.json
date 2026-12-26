@@ -14,7 +14,8 @@
     "@digi4care/astro-google-tagmanager": "^1.2.1",
     "astro": "^2.3.0",
     "astro-icon": "^0.8.0",
-    "tailwindcss": "^3.4.9"
+    "tailwindcss": "^3.4.9",
+    "three": "^0.175.0"
   },
   "description": "``` npm create astro@latest -- --template basics ```",
   "main": "index.js",

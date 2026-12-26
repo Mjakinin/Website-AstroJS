@@ -1,190 +1,76 @@
+﻿---
+import "../studio.css";
+const github="https://github.com/Mjakinin"
+const work=[
+["rigcal","I calibrated fixed cameras using a single moving reference camera, then checked the estimated poses in RViz.","camera-rig-calibration","TU Berlin · Computer vision"],
+["Akari solver","For my bachelor’s thesis, I compared three approaches to solving the same puzzles in C++ and benchmarked them with Python.","bachelor-thesis-akari","Bachelor’s thesis · Optimization"]
+]
 ---
-import Layout from "../layouts/Layout.astro";
-import RobotArmSimulator from "../components/RobotArmSimulator.astro";
----
+<html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Maxim Mjakinin — Robotics & Autonomous Systems</title>
+<meta name="description" content="Maxim Mjakinin, master's student at the Technical University of Munich. Robotics, control, and computer vision projects."/>
+<link rel="icon" href="/favicon1.svg"/><link rel="manifest" href="/manifest.json"/>
+<script is:inline>document.documentElement.classList.toggle('day',localStorage.getItem('theme')==='dark')</script>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="mark" viewBox="0 0 58 32"><path fill="currentColor" stroke="none" d="M0 29 10 3h7l4 14L32 3h7l-9 26h-8l5-13-10 12-4-12-5 13z"/><path fill="var(--blue)" stroke="none" d="M33 29 43 3h7l8 26h-8l-4-14-5 14z"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.36 23c.58.1.79-.25.79-.56v-2.15c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.35.96.11-.74.41-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.42.36.78 1.06.78 2.13v3.15c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+</defs></svg>
+<div class="landing">
+<header class="wrap"><a class="word" href="#top">maxim<span>.tk</span></a>
+<nav id="links"><a href="#top">Home</a><a href="#work">Projects</a><a href="#about">About</a><a href="#credentials">Credentials</a></nav>
+<div class="actions"><button id="theme" aria-label="Toggle light and dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><a class="contact" href="#contact">Get in touch <svg class="up"><use href="#arrow"/></svg></a><button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="links">☰</button></div></header>
+<main class="wrap hero">
+<div class="copy">
+<div class="role"><i></i> Automation & Robotics</div>
+<h1>Hey, I’m<br/><span>Maxim.</span></h1>
+<p>I'm Maxim Mjakinin, a master's student at the <strong>Technical University of Munich</strong>. I work on how robots see, move and interact with the world.</p>
+<div class="links"><a class="cta" href="#work">Explore projects <svg><use href="#arrow"/></svg></a><a href={github}><svg><use href="#git"/></svg>GitHub</a></div>
+</div>
+<div class="stage">
+<div class="sky"></div><div class="orbit"><i></i></div><div class="orbit second"></div>
+<button id="robot" aria-label="Make the 3D robot wave"><img alt="" src="/milo.png"/></button>
+<button id="hint">Say hi!<svg viewBox="0 0 70 48"><path d="M66 4Q51 46 5 31M16 21 5 31l9 13"/></svg></button>
+</div>
+</main>
+<div class="wrap base"><a href="#work"><svg class="down"><use href="#arrow"/></svg>Scroll to explore</a><div><a href="https://www.linkedin.com/in/maximmjakin/">LinkedIn ↗</a><a href="mailto:maxim.mjakinin@gmail.com">Email ↗</a></div></div></div>
+<section class="wrap section" id="work"><div class="heading"><h2>Selected projects<span>.</span></h2><a href="/Projects/">All projects ↗</a></div>
+<details class="drive">
+<summary class="project"><svg class="diagram" viewBox="0 0 180 108" aria-hidden="true">
+<path d="M5 15H175M5 93H175M5 54H175" opacity=".45" stroke-dasharray="6 6"/>
+<path id="route" d="M5 73H30C57 73 49 34 78 34H106C137 34 122 73 158 73H175"/>
+<rect x="76" y="65" width="27" height="15" rx="4" fill="var(--blue)" opacity=".55"/>
+<circle r="5"><animateMotion dur="5s" repeatCount="indefinite" path="M5 73H30C57 73 49 34 78 34H106C137 34 122 73 158 73H175"/></circle></svg>
+<div><small>TUM · In progress</small><h3>Autonomous driving</h3></div><p>I’m developing a ROS 2 module that decides when a simulated vehicle should stay in lane, avoid an obstacle or merge back.</p><span class="plus">+</span></summary>
+<div class="notes"><small>Behavior planning · Python & C++</small><p>In Gazebo I can change the traffic around the car and run the scenario again. With RViz I can inspect the vehicle’s response. The key question is when the original lane is clear enough to return to.</p></div></details>
+{work.map(([name,desc,path,tag],i)=><a href={github+'/'+path} class="project">
+<svg viewBox={i===0?"40 4 100 100":"0 0 180 108"} class={i===0?"diagram aruco":"diagram"} aria-hidden="true">
+{i===0?<g stroke="none">
+<rect x="40" y="4" width="100" height="100" rx="6" fill="var(--marker-field)"/>
+<rect x="60" y="24" width="60" height="60" fill="var(--marker-base)"/>
+<path fill="currentColor" d="M70 34h10v10H70zM90 34h20v10H90zM80 44h10v10H80zM100 44h10v20H100zM90 54h10v20H90z"/>
+<path stroke="currentColor" stroke-width="2.2" fill="none" d="M44 24V8H60M120 8H136V24M136 84V100H120M60 100H44V84"/>
+</g>:<g>{Array.from({length:11},(_,n)=><ellipse cx="90" cy="54" rx="60" ry="23" transform={'rotate('+(n*7-35)+' 90 54)'}/>)}</g>}
+</svg>
+<div><small>{tag}</small><h3>{name}</h3></div><p>{desc}</p><svg class="up"><use href="#arrow"/></svg></a>)}</section>
+<section class="wrap section bio" id="about"><div><small>From Naumburg to Munich</small><h2>About me<span>.</span></h2><p>My path into robotics started with computer engineering in Berlin. Today I'm interested in spatial kinematics, nonlinear control and autonomous perception. Outside of robotics, I also <a href="/webdesign/">build websites for local businesses</a>.</p><a class="more" href="/About/">Full profile ↗</a></div>
+<div class="history">
+<article><img src="/icons/tum.svg" alt="TUM"/><small>Munich · Since Oct 2026</small><h3>Technical University of Munich</h3>M.Sc. Electrical and Computer Engineering<br/>Automation & Robotics</article>
+<article><img src="/icons/tu-berlin-short.svg" alt="TU Berlin"/><small>Berlin · 2022 – 2026</small><h3>Technische Universität Berlin</h3>
+<p>2025 – 2026 · Graduate studies in Automation & Cognitive Systems. I completed 51 ECTS before transferring to TUM.</p>
+<p>2022 – 2025 · B.Sc. Computer Engineering<br/>Thesis on combinatorial optimization · 1.7</p></article>
+<a class="more" href="/Projects/#coursework">View coursework ↗</a></div></section>
+<section class="section wrap" id="credentials"><div class="heading"><h2>Credentials<span>.</span></h2><a href="/Projects/#certificates">View certificates ↗</a></div>
+<div class="certs">
+<a href="https://coursera.org/share/965d45eb7ea0ef149ed67ba07228e0fb"><img src="/icons/northwestern.svg" alt=""/><div><small>Northwestern University</small><h3>Modern Robotics</h3>Mechanics, Planning, and Control</div><svg class="up"><use href="#arrow"/></svg></a>
+<a href="https://www.coursera.org/account/accomplishments/records/V1ZU9ZULG1ER"><img src="/icons/siemens.svg" alt=""/><div><small>Siemens</small><h3>Basics of Robotics</h3>Course certificate</div><svg class="up"><use href="#arrow"/></svg></a></div></section>
 
-<Layout
-  title="Maxim Mjakinin — Robotics & Autonomous Systems"
-  description="Maxim Mjakinin — M.Sc. in Automation & Robotics at TU Munich (TUM). Research in robot kinematics, nonlinear control, ROS 2, and autonomous systems."
->
-  <div class="layout">
-
-    <div class="flex flex-col xl:flex-row items-center justify-between gap-10 lg:gap-14 pt-4 pb-16 min-h-[calc(100vh-220px)]">
-
-      <!-- LEFT COLUMN: Hero Text, Typewriter & Actions -->
-      <div class="w-full xl:w-7/12 flex flex-col justify-center items-start">
-
-        <!-- Hero Headline -->
-        <h1 class="hero-title text-4xl ssm:text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white dark:text-gray-900 !leading-tight !my-0 !before:content-none">
-          Hey, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-sky-400">Maxim</span>
-        </h1>
-
-        <!-- High-Tech Typewriter Role Subtitle (Single-line, non-clipping, crisp) -->
-        <div class="mt-3 sm:mt-4 flex items-center gap-2.5 min-h-[40px] sm:min-h-[48px]">
-          <span class="font-mono text-cyan-400 font-bold text-xl sm:text-2xl select-none">&gt;</span>
-          <span
-            id="hero-typewriter"
-            class="font-mono font-semibold text-lg sm:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-300 to-blue-400 tracking-tight"
-          >
-            Automation & Robotics
-          </span>
-          <span
-            id="hero-cursor"
-            class="w-2 sm:w-2.5 h-6 sm:h-7 bg-cyan-400 inline-block rounded-sm animate-pulse"
-          ></span>
-        </div>
-
-        <!-- Description Paragraph (Natural left-aligned reading) -->
-        <p
-          class="py-4 text-base sm:text-lg md:text-xl dark:text-gray-700 text-gray-300 leading-relaxed max-w-2xl font-sans text-left !my-2"
-          style="text-align: left; -webkit-hyphens: none; hyphens: none; word-spacing: normal; line-height: 1.75;"
-        >
-          I am a Master's student in Electrical and Computer Engineering at the <strong>Technical University of Munich (TUM)</strong>, majoring in <strong>Automation & Robotics</strong>. 
-          Prior to TUM, I completed my Bachelor's degree in Computer Engineering at <strong>TU Berlin</strong> (2022–2025, Thesis: 1.7) followed by graduate studies in autonomous systems (1.0 in Robotics) and machine learning. 
-          My focus centers on <strong>Spatial Kinematics & Dynamics, Nonlinear Control, ROS 2, and Autonomous Perception</strong>.
-        </p>
-
-        <!-- Highlights & Academic Badges -->
-        <div class="flex flex-wrap gap-2.5 my-3">
-          <a
-            href="/About"
-            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium dark:bg-blue-50 dark:text-blue-700 bg-blue-500/10 text-blue-300 border dark:border-blue-200 border-blue-500/20 hover:scale-105 transition-transform"
-          >
-            <img src="/icons/tum.svg" alt="TUM" class="w-4 h-auto object-contain" />
-            TUM · M.Sc. Automation & Robotics
-          </a>
-          <a
-            href="/About"
-            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium dark:bg-red-50 dark:text-red-700 bg-red-500/10 text-red-300 border dark:border-red-200 border-red-500/20 hover:scale-105 transition-transform"
-          >
-            <img src="/icons/tu-berlin-short.svg" alt="TU Berlin" class="w-3.5 h-auto object-contain" />
-            TU Berlin · B.Sc. (1.7)
-          </a>
-          <a
-            href="/Projects"
-            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium dark:bg-purple-50 dark:text-purple-700 bg-purple-500/10 text-purple-300 border dark:border-purple-200 border-purple-500/20 hover:scale-105 transition-transform"
-          >
-            <img src="/icons/northwestern.svg" alt="Northwestern" class="w-2.5 h-3.5 object-contain" />
-            Modern Robotics Specialization
-          </a>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium dark:bg-cyan-50 dark:text-cyan-700 bg-cyan-500/10 text-cyan-300 border dark:border-cyan-200 border-cyan-500/20">
-            ROS 2 · Python · C++
-          </span>
-        </div>
-
-        <!-- Action CTA Buttons -->
-        <div class="flex flex-wrap items-center gap-3.5 mt-5">
-          <a
-            href="/Projects"
-            class="px-6 py-3 rounded-xl font-medium bg-blue-600 hover:bg-blue-500 text-white transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-blue-500/30 text-sm sm:text-base flex items-center gap-2 shadow-md"
-          >
-            <span>Explore Robotics Projects</span>
-            <span class="text-lg leading-none">→</span>
-          </a>
-          <a
-            href="/About"
-            class="px-5 py-3 rounded-xl font-medium border dark:border-gray-300 border-gray-700 dark:text-gray-800 text-gray-200 dark:hover:border-blue-600 dark:hover:text-blue-600 hover:border-blue-400 hover:text-blue-400 hover:bg-blue-500/5 transition-all duration-300 transform hover:scale-105 text-sm sm:text-base"
-          >
-            About Me
-          </a>
-          <a
-            href="https://www.linkedin.com/in/maximmjakin/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-4 py-3 rounded-xl font-medium border dark:border-gray-300 border-gray-700 dark:text-gray-700 text-gray-300 hover:border-gray-400 hover:text-white transition-all duration-300 transform hover:scale-105 text-sm flex items-center gap-1.5"
-          >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-            LinkedIn
-          </a>
-          <a
-            href="/pc-service"
-            class="px-3.5 py-3 rounded-xl font-medium border border-transparent dark:text-gray-400 text-gray-500 hover:dark:text-gray-700 hover:text-gray-300 transition-all duration-300 text-xs"
-          >
-            Former PC Service ↗
-          </a>
-        </div>
-
-      </div>
-
-      <!-- RIGHT COLUMN: Single Responsive Robot Arm Simulator -->
-      <div class="w-full xl:w-5/12 flex justify-center items-center mt-6 xl:mt-0">
-        <RobotArmSimulator />
-      </div>
-
-    </div>
-
-    <!-- Smooth Non-Clipping Typewriter Script -->
-    <script is:inline>
-      (() => {
-        const roles = [
-          "Automation & Robotics",
-          "Spatial Kinematics & Control",
-          "Autonomous Systems & Perception",
-          "Robotics Software & ROS 2",
-        ];
-
-        let roleIndex = 0;
-        let charIndex = roles[0].length;
-        let isDeleting = true;
-        let typewriterTimeout = null;
-
-        function updateTypewriter() {
-          const el = document.getElementById("hero-typewriter");
-          if (!el) return;
-
-          const currentRole = roles[roleIndex];
-
-          if (isDeleting) {
-            charIndex--;
-            el.textContent = currentRole.substring(0, charIndex);
-
-            if (charIndex <= 0) {
-              isDeleting = false;
-              roleIndex = (roleIndex + 1) % roles.length;
-              typewriterTimeout = setTimeout(updateTypewriter, 400);
-              return;
-            }
-            typewriterTimeout = setTimeout(updateTypewriter, 35);
-          } else {
-            charIndex++;
-            el.textContent = currentRole.substring(0, charIndex);
-
-            if (charIndex === currentRole.length) {
-              isDeleting = true;
-              typewriterTimeout = setTimeout(updateTypewriter, 2600); // Read time
-              return;
-            }
-            typewriterTimeout = setTimeout(updateTypewriter, 65);
-          }
-        }
-
-        // Initialize typewriter
-        function startTypewriter() {
-          if (typewriterTimeout) clearTimeout(typewriterTimeout);
-          const el = document.getElementById("hero-typewriter");
-          if (el) {
-            el.textContent = roles[0];
-            charIndex = roles[0].length;
-            isDeleting = true;
-            typewriterTimeout = setTimeout(updateTypewriter, 2600);
-          }
-        }
-
-        if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", startTypewriter);
-        } else {
-          startTypewriter();
-        }
-        document.addEventListener("astro:page-load", startTypewriter);
-      })();
-    </script>
-
-  </div>
-</Layout>
-
-<style>
-  .hero-title::before {
-    content: none !important;
-    display: none !important;
-  }
-</style>
+<footer id="contact" class="section wrap"><h2>Get in touch<span>.</span></h2><a href="mailto:maxim.mjakinin@gmail.com" class="mail">maxim.mjakinin@gmail.com ↗</a>
+<div class="foot"><a class="word" href="#top">maxim<span>.tk</span></a><a href="/pc-service/">Former PC service</a><a href="/Impressum/">Impressum</a><a href="/Datenschutz/">Datenschutz</a><button id="restore" aria-pressed="false">Hide mini Milo</button><a href="#top">Back to top ↑</a></div></footer>
+<script>
+import '../milo.js'
+</script>
+</body></html>
