@@ -2,9 +2,9 @@
 import "../studio.css";
 const github="https://github.com/Mjakinin"
 const work=[
-["rigcal","I calibrated fixed cameras using a single moving reference camera, then checked the estimated poses in RViz.","camera-rig-calibration","TU Berlin · Computer vision"],
-["Akari solver","For my bachelor’s thesis, I compared three approaches to solving the same puzzles in C++ and benchmarked them with Python.","bachelor-thesis-akari","Bachelor’s thesis · Optimization"],
-["Billiard Vision","I built a real-time YOLO and OpenCV pipeline that detects balls, tracks shots through occlusion and scores snooker, 8-ball and pyramid.","snooker-vision-tracker","Computer vision · Real-time"]
+["rigcal","I calibrated fixed cameras on a real bus using a single moving reference camera, then checked the estimated poses in RViz.","camera-rig-calibration","TU Berlin · Computer vision"],
+["Billiard Vision","I built a real-time YOLO and OpenCV pipeline that detects balls, tracks shots through occlusion and scores snooker, 8-ball and pyramid.","snooker-vision-tracker","Personal project · Computer vision"],
+["Akari solver","For my bachelor’s thesis, I compared three approaches to solving the same puzzles in C++ and benchmarked them with Python.","bachelor-thesis-akari","Bachelor’s thesis · Optimization"]
 ]
 ---
 <html lang="en"><head>
@@ -18,7 +18,7 @@ const work=[
 <meta property="og:description" content="Master's student in Automation & Robotics at TU Munich (TUM). Computer vision, autonomous systems, and control."/>
 <meta property="og:image" content="https://maxim.tk/milo.png"/>
 <meta name="twitter:card" content="summary"/>
-<link rel="icon" href="/favicon1.svg"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="manifest" href="/manifest.json"/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="manifest" href="/manifest.json"/>
 <script is:inline>document.documentElement.classList.toggle('day',localStorage.getItem('theme')==='dark')</script>
 </head>
 <body id="top">
@@ -35,7 +35,7 @@ const work=[
 <div class="copy">
 <div class="role"><i></i> Automation & Robotics</div>
 <h1>Hey, I’m<br/><span>Maxim.</span></h1>
-<p>I'm Maxim Mjakinin, a master's student at the <strong>Technical University of Munich</strong>. I work on how robots see, move and interact with the world.</p>
+<p>I'm Maxim Mjakinin, a master's student at the <a class="uni" href="https://www.tum.de/" target="_blank" rel="noopener noreferrer"><strong>Technical University of Munich</strong></a>. I work on how robots see, move and interact with the world.</p>
 <div class="links"><a class="cta" href="#work">Explore projects <svg><use href="#arrow"/></svg></a><a href={github} target="_blank" rel="noopener noreferrer"><svg><use href="#git"/></svg>GitHub</a></div>
 </div>
 <div class="stage">
@@ -56,17 +56,27 @@ const work=[
 <div class="notes"><small>Behavior planning · Python & C++</small><p>In Gazebo I can change the traffic around the car and run the scenario again. With RViz I can inspect the vehicle’s response. The key question is when the original lane is clear enough to return to.</p></div></details>
 {work.map(([name,desc,path,tag],i)=><a href={github+'/'+path} target="_blank" rel="noopener noreferrer" class="project">
 <svg viewBox="0 0 180 108" class="diagram" aria-hidden="true">
-{i===0?<g><path d="M25 25 133 18 143 84 25 25 98 102 133 18M25 25 98 8 143 84M25 25 78 54 143 84"/>{[[25,25],[133,18],[143,84],[98,102],[98,8],[78,54]].map(([x,y])=><circle cx={x} cy={y} r="4"/>)}</g>:i===1?<g>{Array.from({length:11},(_,n)=><ellipse cx="90" cy="54" rx="60" ry="23" transform={'rotate('+(n*7-35)+' 90 54)'}/>)}</g>:<g><rect x="14" y="16" width="152" height="76" rx="9"/><path d="M54 16V92" opacity=".35" stroke-dasharray="4 4"/><path d="M14 26A10 10 0 0 0 24 16M156 16A10 10 0 0 0 166 26M166 82A10 10 0 0 0 156 92M24 92A10 10 0 0 0 14 82M84 16A6 6 0 0 0 96 16M84 92A6 6 0 0 1 96 92" opacity=".55"/><path d="M44 66 112 44" opacity=".6" stroke-dasharray="4 4"/><path d="M112 44 159 22"/>{[[44,66,4.2],[112,44,4.2],[129,56,3.6],[139,50,3.6],[139,62,3.6]].map(([x,y,r])=><circle cx={x} cy={y} r={r}/>)}</g>}
+{i===0?<g><path d="M25 25 133 18 143 84 25 25 98 102 133 18M25 25 98 8 143 84M25 25 78 54 143 84"/>{[[25,25],[133,18],[143,84],[98,102],[98,8],[78,54]].map(([x,y])=><circle cx={x} cy={y} r="4"/>)}</g>:i===1?<g>
+<rect x="12" y="13" width="156" height="82" rx="10" opacity=".42"/>
+<rect x="20" y="21" width="140" height="66" rx="4"/>
+<path d="M56 21V87M56 39A15 15 0 0 0 56 69" opacity=".4"/>
+{[[20,21],[90,19],[160,21],[20,87],[90,89],[160,87]].map(([x,y])=><circle class="pocket" cx={x} cy={y} r="5.2"/>)}
+<path d="M40 53V50H43M53 50H56V53M56 64V67H53M43 67H40V64" stroke-width="1.6"/>
+<path d="M48 58.5 104 42" stroke-dasharray="4 3.5" opacity=".8"/>
+<path d="M104 42 155 23.5" stroke-width="1.5"/>
+<path d="M104 42 117 53" stroke-dasharray="2.5 2.5" opacity=".45"/>
+{[[48,58.5,4.2],[104,42,4.2],[126,60,3.2],[134.5,54.5,3.2],[134.5,65.5,3.2],[143,49,3.2],[143,60,3.2],[143,71,3.2]].map(([x,y,r])=><circle cx={x} cy={y} r={r}/>)}
+</g>:<g>{Array.from({length:11},(_,n)=><ellipse cx="90" cy="54" rx="60" ry="23" transform={'rotate('+(n*7-35)+' 90 54)'}/>)}</g>}
 </svg>
 <div><small>{tag}</small><h3>{name}</h3></div><p>{desc}</p><svg class="up"><use href="#arrow"/></svg></a>)}</section>
 <section class="wrap section bio" id="about"><div><small>From Naumburg to Munich</small><h2>About me<span>.</span></h2><p>My path into robotics started with computer engineering in Berlin. Today I'm interested in spatial kinematics, nonlinear control and autonomous perception. Outside of robotics, I also <a href="/webdesign/">build websites for local businesses</a>.</p><a class="more" href="https://www.linkedin.com/in/maximmjakin/" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a></div>
 <div class="history">
-<article><img src="/icons/tum.svg" alt="TUM"/><small>Munich · Since Oct 2026</small><h3>Technical University of Munich</h3>M.Sc. Electrical and Computer Engineering<br/>Automation & Robotics
+<article><a class="school" href="https://www.tum.de/" target="_blank" rel="noopener noreferrer"><img src="/icons/tum.svg" alt="TUM"/></a><small>Munich · Since Oct 2026</small><h3><a class="school" href="https://www.tum.de/" target="_blank" rel="noopener noreferrer">Technical University of Munich</a></h3>M.Sc. Electrical and Computer Engineering<br/>Automation & Robotics
 <p>Focus on autonomous systems, nonlinear &amp; optimal control, and modern robotics.</p></article>
-<article><img src="/icons/tu-berlin-short.svg" alt="TU Berlin"/><small>Berlin · 2022 – 2026</small><h3>Technische Universität Berlin</h3>
+<article><a class="school" href="https://www.tu.berlin/" target="_blank" rel="noopener noreferrer"><img src="/icons/tu-berlin-short.svg" alt="TU Berlin"/></a><small>Berlin · 2022 – 2026</small><h3><a class="school" href="https://www.tu.berlin/" target="_blank" rel="noopener noreferrer">Technische Universität Berlin</a></h3>
 <p>2025 – 2026 · Graduate studies in Automation & Cognitive Systems. I completed 51 ECTS before transferring to TUM.</p>
 <p>2022 – 2025 · B.Sc. Computer Engineering<br/>Thesis on combinatorial optimization · 1.7</p></article>
-</div></section>
+<a class="more" href="https://study.maxim.tk/" target="_blank" rel="noopener noreferrer">View coursework ↗</a></div></section>
 <section class="section wrap" id="credentials"><div class="heading"><h2>Credentials<span>.</span></h2></div>
 <div class="certs">
 <a href="https://coursera.org/share/965d45eb7ea0ef149ed67ba07228e0fb" target="_blank" rel="noopener noreferrer"><img src="/icons/northwestern.svg" alt=""/><div><small>Northwestern University</small><h3>Modern Robotics</h3>Mechanics, Planning, and Control</div><svg class="up"><use href="#arrow"/></svg></a>

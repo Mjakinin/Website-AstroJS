@@ -1,10 +1,10 @@
-const CACHE_NAME = 'mm-astro-v3';
+const CACHE_NAME = 'mm-astro-v4';
 const PRECACHE_URLS = [
   '/',
   '/Datenschutz/',
   '/Impressum/',
   '/manifest.json',
-  '/favicon1.svg',
+  '/favicon.svg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/apple-touch-icon.png'

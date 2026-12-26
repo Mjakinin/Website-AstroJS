@@ -32,6 +32,7 @@ h1 span{background:linear-gradient(115deg,#89daff 2%,#478afa 75%);background-cli
 .day h1 span{background:linear-gradient(110deg,#2771d7,#133abc);background-clip:text}
 p,.history{color:var(--dim);font-size:clamp(17px,1.31vw,22px);line-height:1.65}
 .copy p{max-width:43ch}strong{font-weight:600;color:var(--ink)}
+.uni{display:inline}.uni:hover strong{color:var(--blue)}
 .links{margin-top:36px;gap:32px;font-weight:600}
 .cta{border:none;background:var(--ink);color:var(--surface);padding:16px 25px;gap:19px;font-size:16px}
 .cta:hover{color:var(--surface);background:var(--blue);transform:translateY(-3px)}
@@ -55,13 +56,16 @@ h3{font-size:clamp(22px,2.2vw,38px);font-weight:600;letter-spacing:-.045em;line-
 .project{border-top:1px solid var(--line);display:grid;grid-template-columns:18% 33% 37% 3%;gap:3%;align-items:center;padding:35px 0}
 .project p,.history{font-size:17px}
 .project:hover{background:var(--tint)}.project:hover h3{color:var(--blue)}
-.diagram{width:85%;height:auto;color:var(--blue);stroke-width:1.2;transition:.6s}.diagram circle{fill:var(--ink)}
+.diagram{width:85%;height:auto;color:var(--blue);stroke-width:1.2;transition:.6s}.diagram circle{fill:var(--ink)}.diagram .pocket{fill:var(--surface);stroke:currentColor;stroke-width:1.3}
 .project:hover .diagram{transform:scale(1.09) rotate(6deg)}
 .bio{display:grid;grid-template-columns:44% 46%;gap:10%;align-items:center}
 .bio p a{display:inline;text-decoration:underline;text-underline-offset:4px}
 .more{margin-top:24px}
 .history{border-left:1px solid var(--line);padding-left:32px}.history article{position:relative;margin:0 0 28px}.history article:before{content:'';position:absolute;width:9px;height:9px;left:-37px;top:10px;background:var(--blue);border-radius:50%}
 .history h3{font-size:24px}
+.history a.school{display:inline}
+.history article>a.school{display:block;width:fit-content}
+.history a.school:hover{color:var(--blue)}
 .history img{display:block;width:90px;height:44px;object-fit:contain;object-position:left;margin-bottom:16px}
 .history article+article{margin-top:42px}
 .history p{font-size:16px;margin-top:12px}
