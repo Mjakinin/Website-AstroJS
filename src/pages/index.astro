@@ -57,15 +57,18 @@ const work=[
 {work.map(([name,desc,path,tag],i)=><a href={github+'/'+path} target="_blank" rel="noopener noreferrer" class="project">
 <svg viewBox="0 0 180 108" class="diagram" aria-hidden="true">
 {i===0?<g><path d="M25 25 133 18 143 84 25 25 98 102 133 18M25 25 98 8 143 84M25 25 78 54 143 84"/>{[[25,25],[133,18],[143,84],[98,102],[98,8],[78,54]].map(([x,y])=><circle cx={x} cy={y} r="4"/>)}</g>:i===1?<g>
-<rect x="12" y="13" width="156" height="82" rx="10" opacity=".42"/>
-<rect x="20" y="21" width="140" height="66" rx="4"/>
-<path d="M56 21V87M56 39A15 15 0 0 0 56 69" opacity=".4"/>
-{[[20,21],[90,19],[160,21],[20,87],[90,89],[160,87]].map(([x,y])=><circle class="pocket" cx={x} cy={y} r="5.2"/>)}
-<path d="M40 53V50H43M53 50H56V53M56 64V67H53M43 67H40V64" stroke-width="1.6"/>
-<path d="M48 58.5 104 42" stroke-dasharray="4 3.5" opacity=".8"/>
-<path d="M104 42 155 23.5" stroke-width="1.5"/>
-<path d="M104 42 117 53" stroke-dasharray="2.5 2.5" opacity=".45"/>
-{[[48,58.5,4.2],[104,42,4.2],[126,60,3.2],[134.5,54.5,3.2],[134.5,65.5,3.2],[143,49,3.2],[143,60,3.2],[143,71,3.2]].map(([x,y,r])=><circle cx={x} cy={y} r={r}/>)}
+<rect x="22" y="14" width="146" height="80" rx="10" opacity=".42"/>
+<rect x="29" y="21" width="132" height="66" rx="4"/>
+<path d="M62 21V87M62 40A14 14 0 0 0 62 68" opacity=".4"/>
+{[[29,21],[95,19],[161,21],[29,87],[95,89],[161,87]].map(([x,y])=><circle class="pocket" cx={x} cy={y} r="4.8"/>)}
+<path d="M2 51.4 45 53.1V54.9L2 56.6Z" fill="var(--surface)" stroke="none"/>
+<path d="M2 51.6 45 53.2V54.8L2 56.4Z" fill="currentColor" fill-opacity=".22" stroke-width="1.35"/>
+<path d="M16 52.1V55.9" opacity=".6"/>
+<path d="M44.5 53.2V54.8" stroke="var(--ink)" stroke-width="1.8"/>
+<path d="M47 48.5V45.5H50M60 45.5H63V48.5M63 59.5V62.5H60M50 62.5H47V59.5" stroke-width="1.4" opacity=".8"/>
+<path d="M63 54H111" stroke-dasharray="4 3.5" opacity=".85"/>
+<path d="M108 51.2 112 54 108 56.8" stroke-width="1.4" opacity=".85"/>
+{[[55,54,4.1],[119,54,3.5],[127,49.4,3.5],[127,58.6,3.5],[135,44.8,3.5],[135,54,3.5],[135,63.2,3.5]].map(([x,y,r])=><circle cx={x} cy={y} r={r}/>)}
 </g>:<g>{Array.from({length:11},(_,n)=><ellipse cx="90" cy="54" rx="60" ry="23" transform={'rotate('+(n*7-35)+' 90 54)'}/>)}</g>}
 </svg>
 <div><small>{tag}</small><h3>{name}</h3></div><p>{desc}</p><svg class="up"><use href="#arrow"/></svg></a>)}</section>
