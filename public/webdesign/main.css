@@ -82,4 +82,4 @@ footer{flex-wrap:wrap;gap:14px;font-size:13px}footer span{width:100%}
 
 #ich{grid-template-columns:clamp(112px,12vw,164px) minmax(0,660px);justify-content:center;align-items:center;gap:clamp(24px,4vw,60px)}
 #ich img{width:100%;max-width:164px}
-@media(max-width:780px){#ich{gap:20px}#ich img{width:92px}#ich>div{width:min(100%,560px)}}
+@media(max-width:780px){#ich{gap:20px;align-items:center}#ich img{width:92px}#ich>div{width:min(100%,560px)}}
