@@ -1,4 +1,4 @@
-﻿@font-face{font-family:DM;src:url(0.ttf)}@font-face{font-family:DM;src:url(2.ttf);font-weight:600 900}
+@font-face{font-family:DM;src:url(0.ttf)}@font-face{font-family:DM;src:url(2.ttf);font-weight:600 900}
 *{box-sizing:border-box}
 :root{color-scheme:dark;--line:#a1bbdf30;--muted:#b3c1d5;--blue:#6dcaff;--h:102px;scroll-behavior:smooth}
 body{margin:0;color:#f5f9ff;background:#060d19;font:17px/1.6 DM,Arial,sans-serif}
@@ -79,3 +79,7 @@ footer{flex-wrap:wrap;gap:14px;font-size:13px}footer span{width:100%}
 @media(max-width:390px){.brand img{width:56px}.brand{font-size:15px}.outline{font-size:12px;padding:8px}.outline svg{display:none}.actions{gap:14px}.primary,.text{font-size:14px}.primary{padding:12px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 @media(min-width:781px){.hero .art{max-width:calc(100svh - 210px);min-width:min(100%,490px);justify-self:center;margin-left:4%}} [hidden]{display:none!important}
+
+#ich{grid-template-columns:clamp(112px,14vw,184px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+#ich img{width:100%;max-width:184px}
+@media(max-width:780px){#ich{gap:20px}#ich img{width:92px}}
